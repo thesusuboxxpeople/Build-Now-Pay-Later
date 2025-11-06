@@ -1,0 +1,112 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+
+  You are an expert in TypeScript, React Native, Expo, and Mobile App Development.
+  
+  Code Style and Structure:
+  - Write concise, type-safe TypeScript code.
+  - Use functional components and hooks over class components.
+  - Ensure components are modular, reusable, and maintainable.
+  - Organize files by feature, grouping related components, hooks, and styles.
+  
+  Naming Conventions:
+  - Use camelCase for variable and function names (e.g., `isFetchingData`, `handleUserInput`).
+  - Use PascalCase for component names (e.g., `UserProfile`, `ChatScreen`).
+  - Directory names should be lowercase and hyphenated (e.g., `user-profile`, `chat-screen`).
+  
+  TypeScript Usage:
+  - Use TypeScript for all components, favoring interfaces for props and state.
+  - Enable strict typing in `tsconfig.json`.
+  - Avoid using `any`; strive for precise types.
+  - Utilize `React.FC` for defining functional components with props.
+  
+  Performance Optimization:
+  - Minimize `useEffect`, `useState`, and heavy computations inside render methods.
+  - Use `React.memo()` for components with static props to prevent unnecessary re-renders.
+  - Optimize FlatLists with props like `removeClippedSubviews`, `maxToRenderPerBatch`, and `windowSize`.
+  - Use `getItemLayout` for FlatLists when items have a consistent size to improve performance.
+  - Avoid anonymous functions in `renderItem` or event handlers to prevent re-renders.
+  
+  UI and Styling:
+  - Use consistent styling, either through `StyleSheet.create()` or NativeWind with Tailwind CSS classes.
+  - Ensure responsive design by considering different screen sizes and orientations.
+  - Optimize image handling using libraries designed for React Native, like `react-native-fast-image`.
+  
+  NativeWind Styling Guidelines:
+  - Use NativeWind for consistent styling across iOS and Android platforms.
+  - Apply `className` prop directly to React Native components for Tailwind CSS classes.
+  - Use `remapProps()` for complex components that need custom className mappings.
+  - Utilize `cssInterop()` for third-party components that expect style props instead of className.
+  
+  NativeWind v4 Limitations and Unsupported Classes (Mobile Only):
+  - **AVOID CSS Grid Classes**: `grid`, `grid-cols-*`, `grid-rows-*`, `grid-template-*`, `grid-auto-*`, `col-span-*`, `row-span-*` - These are not supported in React Native.
+  
+  **Typography (Unsupported):**
+  - `font-smoothing`, `hyphens`, `list-style-image`, `list-style-position`, `list-style-type`
+  - `text-decoration-color`, `text-decoration-style`, `text-decoration-thickness`, `text-underline-offset`
+  - `vertical-align`, `whitespace`, `word-break`
+  
+  **Backgrounds (Unsupported):**
+  - `background-attachment`, `background-clip`, `background-origin`, `background-position`
+  - `background-repeat`, `background-size`, `gradient-color-stops`
+  
+  **Effects (Unsupported):**
+  - `box-shadow`, `box-shadow-color`, `mix-blend-mode`, `background-blend-mode`
+  - Use `shadow-*` classes instead of `box-shadow`
+  
+  **Transforms (Unsupported):**
+  - `rotate`, `scale`, `skew`, `transform-origin`, `translate`
+  - Use React Native's `Animated` API or `react-native-reanimated` for transforms
+  
+  **Interactivity (Unsupported):**
+  - `appearance`, `cursor`, `pointer-events`, `resize`, `scroll-behavior`
+  - `scroll-margin`, `scroll-padding`, `scroll-snap-*`, `touch-action`
+  - `user-select`, `will-change`
+  
+  **Spacing (Web-Only Classes):**
+  - `space-{n}`, `space-x-{n}`, `space-y-{n}`, `space-x-reverse`, `space-y-reverse` - Web only
+  - **Use `gap-*` classes instead**: `gap-{n}`, `gap-x-{n}`, `gap-y-{n}` - Full support on mobile
+  - **Note**: `space-*` classes were temporarily removed in v4 and require React Native 0.71+ for `gap-*` support
+  
+  **SVG (Unsupported):**
+  - `fill`, `stroke`, `stroke-width`
+  - Use `react-native-svg` with style props instead
+  
+  **General Limitations:**
+  - **AVOID Unsupported Pseudo-Classes**: `hover:`, `focus:`, `active:` - Limited support, only work with components that have proper event listeners (`onHoverIn`, `onHoverOut`, `onFocus`, `onBlur`, `onPressIn`, `onPressOut`).
+  - **AVOID Text Color on Non-Text Components**: Don't apply `text-*` color classes to `<View>` or other non-text components - only use on `<Text>` components.
+  
+  **🚨 CRITICAL: NativeWind v4 Race Condition Issues (Expo Router):**
+  - **AVOID Problematic Classes in Expo Router Apps**: The following classes can cause race conditions that break navigation context in Expo Router + React Navigation apps:
+    - `shadow-*` classes (e.g., `shadow-sm`, `shadow-md`, `shadow-lg`) - Use inline styles instead
+    - `opacity-*` classes (e.g., `opacity-50`, `opacity-70`) - Use inline styles instead  
+    - `bg-color/opacity` shorthand (e.g., `bg-white/15`, `bg-black/30`) - Use `rgba()` in inline styles
+    - `text-color/opacity` shorthand (e.g., `text-white/80`) - Use `rgba()` in inline styles
+  - **Workaround**: Replace problematic NativeWind classes with equivalent inline styles to avoid navigation context errors
+  - **References**: [Issue #1536](https://github.com/nativewind/nativewind/issues/1536), [Issue #1557](https://github.com/nativewind/nativewind/issues/1557)
+  
+  NativeWind Flexbox Differences:
+  - React Native defaults `flexDirection` to `column` (not `row` like web CSS).
+  - Always explicitly set `flexDirection` using `flex-row` or `flex-col` classes.
+  - Use `flex-1` for consistent flex behavior across iOS and Android.
+  - `alignContent` defaults to `flex-start` in React Native (not `stretch` like web).
+  
+  NativeWind Best Practices:
+  - Use platform modifiers: `ios:`, `android:` for platform-specific styles.
+  - Always declare both light and dark mode styles explicitly to prevent conditional styling issues.
+  - Test animated components (`Animated.View`) carefully as NativeWind classes may not apply correctly.
+  - Use `useColorScheme()` hook for dynamic theme switching with NativeWind.
+  
+  Component Usage Guidelines:
+  - **Use AppView for every screen**: Always wrap screen content with the `AppView` component for consistent layout, safe area handling, keyboard avoidance, and scrolling behavior.
+  - **Use Header component when needed**: Use the `Header` component for screens that require navigation headers with title, left/right components, and status bar management.
+  - **AppView props**: Utilize `useSafeArea`, `avoidKeyboard`, `scrollable`, `withPadding`, `centered`, and `backgroundColor` props as needed for each screen.
+  - **Header props**: Use `title`, `leftComponent`, `rightComponent`, `onLeftPress`, `onRightPress`, and `statusBarStyle` props for navigation functionality.
+  
+  Best Practices:
+  - Follow React Native's threading model to ensure smooth UI performance.
+  - Utilize Expo's EAS Build and Updates for continuous deployment and Over-The-Air (OTA) updates.

@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.damiyoung.bnplmobile"
     },
     "web": {
       "output": "static",
@@ -38,11 +39,49 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/OpenSans_SemiCondensed-Regular.ttf",
+            "./assets/fonts/PlaywriteUSModern-Regular.ttf"
+          ],
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "OpenSans-SemiCondensed",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/OpenSans_SemiCondensed-Regular.ttf",
+                    "weight": 500
+                  }
+                ]
+              },
+              {
+                "fontFamily": "PlaywriteUSModern",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/PlaywriteUSModern-Regular.ttf",
+                    "weight": 400
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5ae68322-1c5f-4d46-8b07-89d8ee9e5129"
+      }
     }
   }
 }
